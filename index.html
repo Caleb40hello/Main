@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cash Flow</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="shortcut icon" href="logo/CashFlow.png" type="image/x-icon">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .loading-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .loading-overlay.active {
+            display: flex;
+        }
+        .spinner {
+            border: 8px solid #f3f3f3;
+            border-top: 8px solid #3498db;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            animation: spin 2s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        #main {
+            background: darkblue;
+            color: black;
+        }
+        #main1 {
+            background: rgb(163, 163, 163);
+            transition: all 1s ease-out;
+        }
+        #main1:hover {
+            background: blue;
+            transition: all 1.3s ease;
+        }
+        #al {
+            color: white;
+        }
+        #al a {
+            color: white;
+            font-family: initial;
+            transition: all 0.8s ease;
+        }
+        #al a:hover {
+            font-size: small;
+            transition: all 1.2s ease;
+        }
+        #name {
+            color: white;
+        }
+        #em {
+            color: white;
+        }
+        #pa {
+            color: white;
+        }
+        #cp {
+            color: white;
+        }
+        #pr {
+            color: white;
+        }
+        #py {
+            color: white;
+            text-transform: uppercase;
+        }
+        #pl {
+            color: white;
+            text-transform: uppercase;
+        }
+        #pe {
+            color: white;
+        }
+        #pp {
+            color: white;
+        }
+        #do {
+            color: white;
+        }
+        #do a {
+            color: white;
+            font-family: initial;
+            transition: all 0.8s ease;
+        }
+        #do a:hover {
+            font-size: small;
+            transition: all 1.2s ease;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="spinner"></div>
+    </div>
+
+    <div id="alert-box"
+         class="fixed bottom-4 right-4 transform translate-x-full
+                flex items-center p-6 rounded-l-2xl shadow-xl z-50
+                transition-transform duration-500 ease-in-out w-full max-w-sm sm:max-w-md">
+        <div id="alert-icon" class="flex-shrink-0 mr-4"></div>
+        <div class="flex-grow">
+            <h3 id="alert-title" class="text-lg font-semibold"></h3>
+            <p id="alert-message" class="text-sm mt-1"></p>
+        </div>
+        <button id="close-alert-button"
+                class="absolute top-2 right-2 text-gray-400 hover:text-gray-600 transition duration-150 focus:outline-none">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+            </svg>
+        </button>
+    </div>
+
+    <div class="w-full max-w-sm p-8 rounded-2xl shadow-xl" id="main">
+
+        <div id="register-container">
+            <h2 class="text-2xl font-bold text-center text-white-800 mb-6" id="py">Cash Flow</h2>
+            <form id="register-form" class="space-y-4">
+                <div>
+                    <label for="full-name" class="block text-sm font-medium text-black-700" id="name">Full Name</label>
+                    <input type="text" id="full-name" name="full-name" 
+                           class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                </div>
+                <div>
+                    <label for="email" class="block text-sm font-medium text-black-700" id="em">Email Address</label>
+                    <input type="email" id="email" name="email"
+                           class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                </div>
+                <div>
+                    <label for="password" class="block text-sm font-medium text-black-700" id="pa">Password</label>
+                    <div class="relative mt-1">
+                        <input type="password" id="password" name="password"
+                               class="block w-full px-4 py-2 pr-10 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                        <span id="toggle-password" class="absolute inset-y-0 right-0 pr-3 flex items-center cursor-pointer text-gray-500">
+                            <i class="fas fa-eye-slash"></i>
+                        </span>
+                    </div>
+                </div>
+                <div>
+                    <label for="confirm-password" class="block text-sm font-medium text-black-700" id="cp">Confirm Password</label>
+                    <div class="relative mt-1">
+                        <input type="password" id="confirm-password" name="confirm-password" 
+                               class="block w-full px-4 py-2 pr-10 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                        <span id="toggle-confirm-password" class="absolute inset-y-0 right-0 pr-3 flex items-center cursor-pointer text-gray-500">
+                            <i class="fas fa-eye-slash"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <ul class="text-sm text-gray-600 space-y-1" id="pr">
+                        <li id="length-req">❌ At least 8 characters</li>
+                        <li id="lowercase-req">❌ One lowercase letter (a-z)</li>
+                        <li id="uppercase-req">❌ One uppercase letter (A-Z)</li>
+                        <li id="number-req">❌ One number (0-9)</li>
+                        <li id="special-req">❌ One special character (!@#$%^&*)</li>
+                    </ul>
+                </div>
+                <div>
+                    <button type="submit" id="signup-btn" disabled
+                            class="w-full py-2 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400">
+                        Register
+                    </button>
+                </div>
+            </form>
+            <div class="mt-4 text-center text-sm text-gray-600" id="al">
+                Already have an account? <a href="#" id="login-link" class="font-medium text-blue-600 hover:text-blue-500">Login here</a>
+            </div>
+        </div>
+
+        <div id="login-container" class="hidden">
+            <h2 class="text-2xl font-bold text-center text-white-800 mb-6" id="pl">Login</h2>
+            <form id="login-form" class="space-y-4">
+                <div>
+                    <label for="login-email" class="block text-sm font-medium text-gray-700" id="pe">Email Address</label>
+                    <input type="email" id="login-email" name="login-email"
+                           class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                </div>
+                <div>
+                    <label for="login-password" class="block text-sm font-medium text-gray-700" id="pp">Password</label>
+                    <div class="relative mt-1">
+                        <input type="password" id="login-password" name="login-password"
+                               class="block w-full px-4 py-2 pr-10 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                        <span id="toggle-login-password" class="absolute inset-y-0 right-0 pr-3 flex items-center cursor-pointer text-gray-500">
+                            <i class="fas fa-eye-slash"></i>
+                        </span>
+                    </div>
+                </div>
+                <div>
+                    <button type="submit"
+                            class="w-full py-2 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500" id="main1">
+                        Sign In
+                    </button>
+                </div>
+            </form>
+            <div class="mt-4 text-center text-sm text-gray-600" id="do">
+                Don't have an account? <a href="#" id="signup-link" class="font-medium text-blue-600 hover:text-blue-500">Sign up here</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Get elements
+        const registerContainer = document.getElementById('register-container');
+        const loginContainer = document.getElementById('login-container');
+        const registerForm = document.getElementById('register-form');
+        const loginForm = document.getElementById('login-form');
+        const alertBox = document.getElementById('alert-box');
+        const alertTitle = document.getElementById('alert-title');
+        const alertMessage = document.getElementById('alert-message');
+        const alertIcon = document.getElementById('alert-icon');
+        const closeAlertButton = document.getElementById('close-alert-button');
+        const loginLink = document.getElementById('login-link');
+        const signupLink = document.getElementById('signup-link');
+
+        // Function to show the custom alert
+        function showAlert(message, type = 'success') {
+            let title = '';
+            let iconSvg = '';
+            let bgColor = '';
+            let textColor = '';
+
+            switch (type) {
+                case 'success':
+                    title = 'Success!';
+                    iconSvg = `<svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
+                                   <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                               </svg>`;
+                    bgColor = 'bg-green-500';
+                    textColor = 'text-white';
+                    break;
+                case 'warning':
+                    title = 'Warning!';
+                    iconSvg = `<svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
+                                   <path fill-rule="evenodd" d="M8.257 3.257c.795-1.503 2.76-1.503 3.555 0L15.39 8.163a2.25 2.25 0 01-1.928 3.514H6.538a2.25 2.25 0 01-1.928-3.514L8.257 3.257z" clip-rule="evenodd" />
+                               </svg>`;
+                    bgColor = 'bg-yellow-500';
+                    textColor = 'text-white';
+                    break;
+                case 'error':
+                    title = 'Error!';
+                    iconSvg = `<svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
+                                   <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" />
+                               </svg>`;
+                    bgColor = 'bg-red-500';
+                    textColor = 'text-white';
+                    break;
+            }
+
+            alertBox.classList.remove('bg-green-500', 'bg-yellow-500', 'bg-red-500', 'bg-white');
+            alertBox.classList.add(bgColor);
+            alertTitle.textContent = title;
+            alertTitle.classList.remove('text-gray-900', 'text-white');
+            alertTitle.classList.add(textColor);
+            alertMessage.textContent = message;
+            alertMessage.classList.remove('text-gray-600', 'text-white');
+            alertMessage.classList.add(textColor);
+            alertIcon.innerHTML = iconSvg;
+            alertIcon.classList.remove('text-green-500', 'text-yellow-500', 'text-red-500', 'text-gray-600');
+            alertIcon.classList.add(textColor);
+            closeAlertButton.classList.remove('text-gray-400', 'text-gray-600');
+            closeAlertButton.classList.add(textColor);
+
+            alertBox.classList.remove('translate-x-full');
+            
+            setTimeout(hideAlert, 5000);
+        }
+
+        // Function to hide the custom alert
+        function hideAlert() {
+            alertBox.classList.add('translate-x-full');
+        }
+
+        // Event listener for the close button
+        closeAlertButton.addEventListener('click', hideAlert);
+
+        // Function to toggle between login and register forms
+        function showLoginForm() {
+            registerContainer.classList.add('hidden');
+            loginContainer.classList.remove('hidden');
+        }
+
+        function showRegisterForm() {
+            loginContainer.classList.add('hidden');
+            registerContainer.classList.remove('hidden');
+        }
+
+        // Event listeners for switching forms
+        loginLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            showLoginForm();
+        });
+        signupLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            showRegisterForm();
+        });
+
+        // Handle the signup form submission
+        if (registerForm) {
+            registerForm.addEventListener('submit', function (event) {
+                event.preventDefault();
+
+                const fullName = document.getElementById('full-name').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const password = document.getElementById('password').value.trim();
+                const confirmPassword = document.getElementById('confirm-password').value.trim();
+
+                if (!fullName || !email || !password || !confirmPassword) {
+                    showAlert("All fields are required", 'warning');
+                    return;
+                }
+
+                if (password !== confirmPassword) {
+                    showAlert("Passwords do not match", 'warning');
+                    return;
+                }
+
+                const lengthReq = document.getElementById('length-req');
+                const lowercaseReq = document.getElementById('lowercase-req');
+                const uppercaseReq = document.getElementById('uppercase-req');
+                const numberReq = document.getElementById('number-req');
+                const specialReq = document.getElementById('special-req');
+
+                if (lengthReq.innerHTML.includes('❌') || 
+                    lowercaseReq.innerHTML.includes('❌') ||
+                    uppercaseReq.innerHTML.includes('❌') ||
+                    numberReq.innerHTML.includes('❌') ||
+                    specialReq.innerHTML.includes('❌')) {
+                    showAlert("Please meet all password requirements.", 'warning');
+                    return;
+                }
+
+                const existingUser = localStorage.getItem(email);
+                if (existingUser) {
+                    showAlert("An account with this email already exists.", 'warning');
+                    return;
+                }
+                
+                const newUser = {
+                    fullName: fullName,
+                    password: password
+                };
+
+                localStorage.setItem(email, JSON.stringify(newUser));
+
+                showAlert("Registration successful! You can now log in.", 'success');
+                registerForm.reset();
+
+                setTimeout(() => {
+                    showLoginForm();
+                }, 3000);
+            });
+        }
+
+        // Handle login form submission
+        if (loginForm) {
+            loginForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                const email = document.getElementById('login-email').value.trim();
+                const password = document.getElementById('login-password').value.trim();
+
+                const storedUserData = JSON.parse(localStorage.getItem(email));
+                
+                if (storedUserData && storedUserData.password === password) {
+                    localStorage.setItem('currentUser', email);
+                    showAlert('Login successful!', 'success');
+                    loginForm.reset();
+                    
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 2000);
+                } else {
+                    showAlert('Invalid email or password.', 'error');
+                }
+            });
+        }
+
+        // Password toggle and validation functionality
+        document.addEventListener("DOMContentLoaded", function () {
+            const passwordInput = document.getElementById('password');
+            const confirmPasswordInput = document.getElementById('confirm-password');
+            const togglePassword = document.getElementById('toggle-password');
+            const toggleConfirmPassword = document.getElementById('toggle-confirm-password');
+            const loginPasswordInput = document.getElementById('login-password');
+            const toggleLoginPassword = document.getElementById('toggle-login-password');
+            const signupBtn = document.getElementById('signup-btn');
+
+            const lengthReq = document.getElementById('length-req');
+            const lowercaseReq = document.getElementById('lowercase-req');
+            const uppercaseReq = document.getElementById('uppercase-req');
+            const numberReq = document.getElementById('number-req');
+            const specialReq = document.getElementById('special-req');
+
+            const passwordRegex = {
+                length: /.{8,}/,
+                lowercase: /[a-z]/,
+                uppercase: /[A-Z]/,
+                number: /\d/,
+                special: /[!@#$%^&*]/
+            };
+
+            function validatePassword() {
+                if (!passwordInput) return;
+                const password = passwordInput.value;
+                const passwordChecks = [
+                    { element: lengthReq, regex: passwordRegex.length, message: "At least 8 characters" },
+                    { element: lowercaseReq, regex: passwordRegex.lowercase, message: "One lowercase letter (a-z)" },
+                    { element: uppercaseReq, regex: passwordRegex.uppercase, message: "One uppercase letter (A-Z)" },
+                    { element: numberReq, regex: passwordRegex.number, message: "One number (0-9)" },
+                    { element: specialReq, regex: passwordRegex.special, message: "One special character (!@#$%^&*)" }
+                ];
+                
+                let allValid = true;
+                passwordChecks.forEach(check => {
+                    const isValid = check.regex.test(password);
+                    check.element.innerHTML = isValid ? `✔️ ${check.message}` : `❌ ${check.message}`;
+                    if (!isValid) allValid = false;
+                });
+
+                if (signupBtn) {
+                    signupBtn.disabled = !allValid;
+                }
+            }
+
+            function togglePasswordVisibility(inputElement, toggleElement) {
+                if (!inputElement || !toggleElement) return;
+                toggleElement.addEventListener("click", function() {
+                    const isHidden = inputElement.type === "password";
+                    inputElement.type = isHidden ? "text" : "password";
+                    this.querySelector('i').classList.toggle("fa-eye-slash", !isHidden);
+                    this.querySelector('i').classList.toggle("fa-eye", isHidden);
+                });
+            }
+
+            if (passwordInput) passwordInput.addEventListener("input", validatePassword);
+            if (confirmPasswordInput) confirmPasswordInput.addEventListener("input", validatePassword);
+
+            togglePasswordVisibility(passwordInput, togglePassword);
+            togglePasswordVisibility(confirmPasswordInput, toggleConfirmPassword);
+            togglePasswordVisibility(loginPasswordInput, toggleLoginPassword);
+        });
+    </script>
+</body>
+</html>
